@@ -222,6 +222,9 @@ Property
 			!!OnlyTestConfigs undefined
 		}
 		MalterlibBuildSystemEmbedCMake false
+		{
+			!!MalterlibBuildSystemEmbedCMake undefined
+		}
 
 		MalterlibTestWorkspaceExtraGroupsTemplate function(string _Test) [string] = []
 		MalterlibTestWorkspaceExtraGroupsTemplate =+ MalterlibTestWorkspaceExtraGroups_@(_Test)
