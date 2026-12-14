@@ -166,8 +166,9 @@ aint CRunAllTestsApplication::f_Main()
 			"Names"_o= _o["--flaky-errors"]
 			, "Type"_o= _o[""]
 			, "Default"_o= fg_GetSys()->f_GetEnvironmentVariable("MalterlibFlakyErrors", "").f_Split<true>(";")
-			, "Description"_o= "String to look for in test output to determine if the test was flaky. These tests will be rerun up to 10 times to check for success.\n"
-			"Will only be respected when --launch-per-suite is true.\n"
+			, "Description"_o= "Retry a failed suite listing or suite run when its output contains this text.\n"
+			"The limit is 10 attempts, including the first run.\n"
+			"Applies when listing suites or running with --launch-per-suite enabled.\n"
 		}
 	;
 
@@ -264,8 +265,9 @@ aint CRunAllTestsApplication::f_Main()
 						"Names"_o= _o["--flaky-suites"]
 						, "Type"_o= _o[""]
 						, "Default"_o= fg_GetSys()->f_GetEnvironmentVariable("MalterlibFlakySuites", "").f_Split<true>(";")
-						, "Description"_o= "Wildcard for test paths that are expected flaky. These tests will be rerun up to 10 times to check for success.\n"
-						"Will only be respected when --launch-per-suite is true.\n"
+						, "Description"_o= "Retry failed suites whose paths match this wildcard.\n"
+						"The limit is 10 attempts, including the first run.\n"
+						"Applies only when --launch-per-suite is enabled (the default).\n"
 					}
 					, Option_FlakyErrors
 					, Option_Groups
@@ -1453,7 +1455,7 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 									if (ExitCode != 0)
 									{
 										if (pFlakyState && pFlakyState->m_nTries > 1)
-											fOutputThisTest("Flaky test suite failed on all {} tries"_f << c_MaxFlakyTries, true);
+											fOutputThisTest("Flaky test suite failed after {}/{} tries"_f << pFlakyState->m_nTries << c_MaxFlakyTries, true);
 
 										++pState->m_nFailed;
 									}
