@@ -1200,7 +1200,7 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 				{
 					auto &ExecutableName = pTestState->m_Executables.fs_GetKey(Result);
 					bool bFailedThisTest = false;
-					for (umint iTry = 0; iTry < c_MaxFlakyTries; ++iTry)
+					for (umint nTries = 1;; ++nTries)
 					{
 						if (Result.m_ExitResult == 0)
 						{
@@ -1221,10 +1221,10 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 
 						bFailedThisTest = true;
 
-						if (!bFlaky)
+						if (!bFlaky || nTries >= c_MaxFlakyTries)
 							break;
 
-						DMibConErrOut(" {sz*,a-}  Test suite list is flaky, rescheduling {}/{}{\n}", ExecutableName, MaxTestLen, iTry, c_MaxFlakyTries);
+						DMibConErrOut(" {sz*,a-}  Flaky error while listing test suites. Retrying after attempt {} of {}{\n}", ExecutableName, MaxTestLen, nTries, c_MaxFlakyTries);
 
 						Result.m_Output.f_Clear();
 						Result.m_OutputWithErrors.f_Clear();
