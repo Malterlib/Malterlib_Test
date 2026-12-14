@@ -7,6 +7,7 @@
 #include <Mib/Process/VirtualProcessLaunch>
 #include <Mib/Concurrency/ThreadSafeQueue>
 #include <Mib/Cryptography/UUID>
+#include <Mib/CommandLine/AnsiEncodingParse>
 #include <Mib/CommandLine/CommandLineClient>
 #include <Mib/Encoding/JsonShortcuts>
 
@@ -1208,9 +1209,10 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 						}
 
 						bool bFlaky = false;
+						CStr OutputText = NCommandLine::CAnsiEncodingParse::fs_StripEncoding(Result.m_OutputWithErrors);
 						for (auto &ErrorString : pState->m_Settings.m_FlakyErrors)
 						{
-							if (Result.m_OutputWithErrors.f_Find(ErrorString) >= 0)
+							if (Result.m_OutputWithErrors.f_Find(ErrorString) >= 0 || OutputText.f_Find(ErrorString) >= 0)
 							{
 								bFlaky = true;
 								break;
@@ -1393,9 +1395,12 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 								auto ExitCode = _StateChange.f_Get<EProcessLaunchState_Exited>();
 								auto fHasFlakyError = [&]() -> bool
 									{
+										// ANSI escape sequences can split an error message. The parser stops at the first NUL,
+										// so searching the raw output also covers text after an embedded NUL.
+										CStr OutputText = NCommandLine::CAnsiEncodingParse::fs_StripEncoding(*pOutput);
 										for (auto &ErrorString : pState->m_Settings.m_FlakyErrors)
 										{
-											if (pOutput->f_Find(ErrorString) >= 0)
+											if (pOutput->f_Find(ErrorString) >= 0 || OutputText.f_Find(ErrorString) >= 0)
 												return true;
 										}
 
