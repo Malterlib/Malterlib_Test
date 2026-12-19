@@ -616,9 +616,9 @@ namespace NMib::NTest::NExpression
 	template <typename tf_CType>
 	auto fg_GetExpression(tf_CType &&_Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_None>;
 	template <typename tf_CType>
-	auto fg_GetLambdaExpression(tf_CType _Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_Normal, decltype(_Type())>;
+	auto fg_GetLambdaExpression(DMibReturnsPart() tf_CType _Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_Normal, decltype(_Type())>;
 	template <typename tf_CType>
-	auto fg_GetLambdaExpressionNoEval(tf_CType _Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_NoEval, decltype(_Type())>;
+	auto fg_GetLambdaExpressionNoEval(DMibReturnsPart() tf_CType _Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_NoEval, decltype(_Type())>;
 
 	/*template <typename t_CType>
 	TCExpression<t_CType> fg_GetExpression(const t_CType &_Type, const NStr::CStr &_Description)
