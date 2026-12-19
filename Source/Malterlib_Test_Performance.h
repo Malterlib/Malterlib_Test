@@ -62,27 +62,27 @@ namespace NMib::NTest
 	template <typename t_CTimer, typename t_CIterations>
 	struct TCTestMeasureScope
 	{
-		TCTestMeasureScope(t_CTimer &_Timer, t_CIterations const &_Iterations);
+		TCTestMeasureScope(t_CTimer &_Timer, t_CIterations _Iterations);
 		~TCTestMeasureScope();
 
 		t_CTimer &m_Timer;
-		t_CIterations const &m_Iterations;
+		t_CIterations m_Iterations; // A reference to the caller's count, which may change in the scope, or a temporary count copied
 	};
 
 	template <typename t_CTimer, typename t_CIterations>
 	struct TCTestMeasureScopeWithThread
 	{
-		TCTestMeasureScopeWithThread(t_CTimer &_Timer, t_CIterations const &_Iterations, umint _nThreads);
+		TCTestMeasureScopeWithThread(t_CTimer &_Timer, t_CIterations _Iterations, umint _nThreads);
 		~TCTestMeasureScopeWithThread();
 
 		t_CTimer &m_Timer;
-		t_CIterations const &m_Iterations;
+		t_CIterations m_Iterations; // A reference to the caller's count, which may change in the scope, or a temporary count copied
 		umint m_nThreads;
 	};
 
-#define DMibTestScopeMeasure(d_Measure, d_nIterations) NMib::NTest::TCTestMeasureScope<decltype(d_Measure), decltype(d_nIterations)> TimerScope(d_Measure, d_nIterations)
+#define DMibTestScopeMeasure(d_Measure, d_nIterations) NMib::NTest::TCTestMeasureScope<decltype(d_Measure), decltype((d_nIterations))> TimerScope(d_Measure, d_nIterations)
 #define DMibTestScopeMeasureThreads(d_Measure, d_nIterations, d_nThreads) \
-	NMib::NTest::TCTestMeasureScopeWithThread<decltype(d_Measure), decltype(d_nIterations)> TimerScope(d_Measure, d_nIterations, d_nThreads)
+	NMib::NTest::TCTestMeasureScopeWithThread<decltype(d_Measure), decltype((d_nIterations))> TimerScope(d_Measure, d_nIterations, d_nThreads)
 
 #ifndef DMibPNoShortCuts
 #	define DTestScopeMeasure DMibTestScopeMeasure

@@ -6,7 +6,7 @@
 namespace NMib::NTest
 {
 	template <typename t_CTimer, typename t_CIterations>
-	TCTestMeasureScope<t_CTimer, t_CIterations>::TCTestMeasureScope(t_CTimer &_Timer, t_CIterations const &_Iterations)
+	TCTestMeasureScope<t_CTimer, t_CIterations>::TCTestMeasureScope(t_CTimer &_Timer, t_CIterations _Iterations)
 		: m_Iterations(_Iterations)
 		, m_Timer(_Timer)
 	{
@@ -20,7 +20,7 @@ namespace NMib::NTest
 	}
 
 	template <typename t_CTimer, typename t_CIterations>
-	TCTestMeasureScopeWithThread<t_CTimer, t_CIterations>::TCTestMeasureScopeWithThread(t_CTimer &_Timer, t_CIterations const &_Iterations, umint _nThreads)
+	TCTestMeasureScopeWithThread<t_CTimer, t_CIterations>::TCTestMeasureScopeWithThread(t_CTimer &_Timer, t_CIterations _Iterations, umint _nThreads)
 		: m_Iterations(_Iterations)
 		, m_Timer(_Timer)
 		, m_nThreads(_nThreads)
