@@ -1057,7 +1057,7 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 					if (bCancelled || pState->m_NotLaunched.f_IsEmpty() || pState->m_nRunning >= nMaxRunning)
 						return false;
 
-					if (_Settings.m_bAbortOnFailure && pState->m_nFailed)
+					if (pState->m_Settings.m_bAbortOnFailure && pState->m_nFailed)
 					{
 						pState->m_NotLaunched.f_Clear();
 						return false;
