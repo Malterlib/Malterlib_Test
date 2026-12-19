@@ -178,10 +178,10 @@ namespace NMib::NTest::NPrivate
 		~CTestCategoryScope();
 
 		template <typename tf_FFunction>
-		void operator % (tf_FFunction &&_fCategory);
+		void operator % (DMibRunsGivenFunctionInPlace tf_FFunction &&_fCategory);
 
 		void f_ProcessAsyncCategory(NFunction::TCFunctionMovable<NConcurrency::TCFuture<void> ()> &&_fFunction);
-		void f_ProcessCategory(NFunction::TCFunctionMovable<void ()> &&_fFunction);
+		void f_ProcessCategory(DMibRunsGivenFunctionInPlace NFunction::TCFunctionMovable<void ()> &&_fFunction);
 
 	private:
 		bool fp_ContinueEnumerating() const;
