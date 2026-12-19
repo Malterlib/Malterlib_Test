@@ -512,7 +512,7 @@ namespace NMib::NTest::NExpression
 	template <typename t_CType, CLambdaUnderlying t_bLambda, typename t_CLambdaReturn = void>
 	struct TCExpression
 	{
-		TCExpression(t_CType _Lambda, DMibKeepsArgument ch8 const *_pDescription);
+		TCExpression(DMibKeepsArgument t_CType _Lambda, DMibKeepsArgument ch8 const *_pDescription);
 
 		bool f_Eval(NStr::CStr *o_pValueDesc) const;
 		NStr::CStr f_GetDesc() const;
@@ -531,7 +531,7 @@ namespace NMib::NTest::NExpression
 	template <typename t_CType, typename t_CLambdaReturn>
 	struct TCExpression<t_CType, ELambda_NoEval, t_CLambdaReturn>
 	{
-		TCExpression(t_CType _Lambda, DMibKeepsArgument ch8 const *_pDescription);
+		TCExpression(DMibKeepsArgument t_CType _Lambda, DMibKeepsArgument ch8 const *_pDescription);
 
 		bool f_Eval(NStr::CStr *o_pValueDesc) const;
 		NStr::CStr f_GetDesc() const;
@@ -550,7 +550,7 @@ namespace NMib::NTest::NExpression
 	struct TCExpression<t_CType, ELambda_None, t_CLambdaReturn>
 	{
 		template <typename tf_CType>
-		TCExpression(tf_CType &&_Variable, DMibKeepsArgument ch8 const *_pDescription);
+		TCExpression(DMibKeepsArgument tf_CType &&_Variable, DMibKeepsArgument ch8 const *_pDescription);
 
 		NStr::CStr f_GetDesc() const;
 		NStr::CStr f_GetDescRecursive() const;
@@ -614,7 +614,7 @@ namespace NMib::NTest::NExpression
 	};
 
 	template <typename tf_CType>
-	auto fg_GetExpression(tf_CType &&_Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_None>;
+	auto fg_GetExpression(DMibReturnsPart() tf_CType &&_Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_None>;
 	template <typename tf_CType>
 	auto fg_GetLambdaExpression(DMibReturnsPart() tf_CType _Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_Normal, decltype(_Type())>;
 	template <typename tf_CType>
