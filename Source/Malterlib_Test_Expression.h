@@ -85,266 +85,266 @@ namespace NMib::NTest::NExpression
 #define DImplementExpressionInterfaceNoEval(d_ThisType) \
 	public:\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator <=> (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator <=> (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Spaceship>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Spaceship>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator <=> (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator <=> (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Spaceship>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Spaceship>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator < (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator < (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_LessThan>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_LessThan>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator < (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator < (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_LessThan>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_LessThan>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator <= (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator <= (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_LessThanEqual>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_LessThanEqual>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator <= (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator <= (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_LessThanEqual>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_LessThanEqual>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator > (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator > (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_GreaterThan>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_GreaterThan>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator > (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator > (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_GreaterThan>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_GreaterThan>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator >= (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator >= (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_GreaterThanEqual>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_GreaterThanEqual>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator >= (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator >= (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_GreaterThanEqual>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_GreaterThanEqual>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator == (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator == (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Equal>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Equal>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator == (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator == (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Equal>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Equal>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator != (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator != (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_NotEqual>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_NotEqual>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator != (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator != (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_NotEqual>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_NotEqual>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator && (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator && (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Logical_And>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Logical_And>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator && (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator && (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Logical_And>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Logical_And>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator || (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator || (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Logical_Or>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Logical_Or>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator || (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator || (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Logical_Or>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Logical_Or>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator + (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator + (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Addition>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Addition>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator + (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator + (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Addition>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Addition>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator - (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator - (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Subtraction>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Subtraction>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator - (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator - (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Subtraction>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Subtraction>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator * (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator * (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Multiplication>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Multiplication>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator * (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator * (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Multiplication>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Multiplication>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator / (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator / (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Division>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Division>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator / (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator / (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Division>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Division>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator % (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator % (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Modulu>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Arithmetic_Modulu>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator % (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator % (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Modulu>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Arithmetic_Modulu>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator << (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator << (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_ShiftLeft>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_ShiftLeft>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator << (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator << (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_ShiftLeft>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_ShiftLeft>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator >> (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator >> (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_ShiftRight>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_ShiftRight>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator >> (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator >> (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_ShiftRight>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_ShiftRight>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator ^ (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator ^ (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_Xor>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_Xor>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator ^ (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator ^ (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_Xor>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_Xor>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator & (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator & (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_And>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_And>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator & (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator & (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_And>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_And>(*this, _Other);\
 		}\
 		template <typename tf_CType, CLambdaUnderlying tf_bLambda, typename tf_CLambdaReturn>\
-		auto operator | (TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
+		DMibReturnsPart() auto operator | (DMibReturnsPart() TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_Or>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpression<tf_CType, tf_bLambda, tf_CLambdaReturn>, EOperator_Bitwise_Or>(*this, _Other);\
 		}\
 		template <typename tf_CLeft, typename tf_CRight, COperatorUnderlying tf_Operator>\
-		auto operator | (TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
+		DMibReturnsPart() auto operator | (DMibReturnsPart() TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator> const &_Other) const\
 			-> TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_Or>\
 		{\
 			return TCExpressionWithOperator<d_ThisType, TCExpressionWithOperator<tf_CLeft, tf_CRight, tf_Operator>, EOperator_Bitwise_Or>(*this, _Other);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Bitwise_Not> operator ~ () const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Bitwise_Not> operator ~ () const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Bitwise_Not>(*this);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Logical_Not> operator ! () const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Logical_Not> operator ! () const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Logical_Not>(*this);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Plus> operator + () const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Plus> operator + () const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Plus>(*this);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Minus> operator - () const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Minus> operator - () const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Minus>(*this);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Indirection> operator * () const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Indirection> operator * () const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_Indirection>(*this);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PrefixIncrement> operator ++ () const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PrefixIncrement> operator ++ () const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PrefixIncrement>(*this);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PrefixDecrement> operator -- () const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PrefixDecrement> operator -- () const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PrefixDecrement>(*this);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PostfixIncrement> operator ++ (int) const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PostfixIncrement> operator ++ (int) const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PostfixIncrement>(*this);\
 		}\
-		TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PostfixDecrement> operator -- (int) const\
+		DMibReturnsPart() TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PostfixDecrement> operator -- (int) const\
 		{\
 			return TCExpressionWithOperator<d_ThisType, CEmpty, EOperator_Unary_PostfixDecrement>(*this);\
 		}
@@ -376,7 +376,7 @@ namespace NMib::NTest::NExpression
 	public:\
 		const t_CLeft &m_Left;\
 		const t_CRight &m_Right;\
-		TCExpressionWithOperator(const t_CLeft &_Left, const t_CRight &_Right);\
+		TCExpressionWithOperator(DMibKeepsArgument const t_CLeft &_Left, DMibKeepsArgument const t_CRight &_Right);\
 		NStr::CStr f_GetDesc() const;\
 		NStr::CStr f_GetDescRecursive() const;\
 		bool f_OnlyEvalOnce() const;\
@@ -397,7 +397,7 @@ namespace NMib::NTest::NExpression
 		static const t_CLeft &fsp_GetLeft();\
 	public:\
 		const t_CLeft &m_Left;\
-		TCExpressionWithOperator(const t_CLeft &_Left);\
+		TCExpressionWithOperator(DMibKeepsArgument const t_CLeft &_Left);\
 		NStr::CStr f_GetDesc() const;\
 		NStr::CStr f_GetDescRecursive() const;\
 		bool f_OnlyEvalOnce() const;\
@@ -418,7 +418,7 @@ namespace NMib::NTest::NExpression
 		static const t_CLeft &fsp_GetLeft();\
 	public:\
 		const t_CLeft &m_Left;\
-		TCExpressionWithOperator(const t_CLeft &_Left);\
+		TCExpressionWithOperator(DMibKeepsArgument const t_CLeft &_Left);\
 		NStr::CStr f_GetDesc() const;\
 		NStr::CStr f_GetDescRecursive() const;\
 		bool f_OnlyEvalOnce() const;\
@@ -434,7 +434,7 @@ namespace NMib::NTest::NExpression
 	template <typename t_CLeft, typename t_CRight>
 	struct TCExpressionWithOperator<t_CLeft, t_CRight, EOperator_Logical_And>
 	{
-		TCExpressionWithOperator(t_CLeft const &_Left, t_CRight const &_Right);
+		TCExpressionWithOperator(DMibKeepsArgument t_CLeft const &_Left, DMibKeepsArgument t_CRight const &_Right);
 
 		NStr::CStr f_GetDesc() const;
 		NStr::CStr f_GetDescRecursive() const;
@@ -457,7 +457,7 @@ namespace NMib::NTest::NExpression
 	template <typename t_CLeft, typename t_CRight>
 	struct TCExpressionWithOperator<t_CLeft, t_CRight, EOperator_Logical_Or>
 	{
-		TCExpressionWithOperator(t_CLeft const &_Left, t_CRight const &_Right);
+		TCExpressionWithOperator(DMibKeepsArgument t_CLeft const &_Left, DMibKeepsArgument t_CRight const &_Right);
 
 		NStr::CStr f_GetDesc() const;
 		NStr::CStr f_GetDescRecursive() const;
@@ -512,7 +512,7 @@ namespace NMib::NTest::NExpression
 	template <typename t_CType, CLambdaUnderlying t_bLambda, typename t_CLambdaReturn = void>
 	struct TCExpression
 	{
-		TCExpression(t_CType _Lambda, ch8 const *_pDescription);
+		TCExpression(t_CType _Lambda, DMibKeepsArgument ch8 const *_pDescription);
 
 		bool f_Eval(NStr::CStr *o_pValueDesc) const;
 		NStr::CStr f_GetDesc() const;
@@ -531,7 +531,7 @@ namespace NMib::NTest::NExpression
 	template <typename t_CType, typename t_CLambdaReturn>
 	struct TCExpression<t_CType, ELambda_NoEval, t_CLambdaReturn>
 	{
-		TCExpression(t_CType _Lambda, ch8 const *_pDescription);
+		TCExpression(t_CType _Lambda, DMibKeepsArgument ch8 const *_pDescription);
 
 		bool f_Eval(NStr::CStr *o_pValueDesc) const;
 		NStr::CStr f_GetDesc() const;
@@ -550,7 +550,7 @@ namespace NMib::NTest::NExpression
 	struct TCExpression<t_CType, ELambda_None, t_CLambdaReturn>
 	{
 		template <typename tf_CType>
-		TCExpression(tf_CType &&_Variable, ch8 const *_pDescription);
+		TCExpression(tf_CType &&_Variable, DMibKeepsArgument ch8 const *_pDescription);
 
 		NStr::CStr f_GetDesc() const;
 		NStr::CStr f_GetDescRecursive() const;
@@ -614,11 +614,11 @@ namespace NMib::NTest::NExpression
 	};
 
 	template <typename tf_CType>
-	auto fg_GetExpression(tf_CType &&_Type, ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_None>;
+	auto fg_GetExpression(tf_CType &&_Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_None>;
 	template <typename tf_CType>
-	auto fg_GetLambdaExpression(tf_CType _Type, ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_Normal, decltype(_Type())>;
+	auto fg_GetLambdaExpression(tf_CType _Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_Normal, decltype(_Type())>;
 	template <typename tf_CType>
-	auto fg_GetLambdaExpressionNoEval(tf_CType _Type, ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_NoEval, decltype(_Type())>;
+	auto fg_GetLambdaExpressionNoEval(tf_CType _Type, DMibReturnsPart() ch8 const *_pDescription) -> TCExpression<tf_CType, ELambda_NoEval, decltype(_Type())>;
 
 	/*template <typename t_CType>
 	TCExpression<t_CType> fg_GetExpression(const t_CType &_Type, const NStr::CStr &_Description)
