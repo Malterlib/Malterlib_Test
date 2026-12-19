@@ -43,7 +43,7 @@ namespace NMib::NTest
 			struct CThreadLocal
 			{
 				CThreadLocal() = default;
-				CThreadLocal(CThreadLocal const &_Inherit);
+				CThreadLocal(DMibKeepsArgument CThreadLocal const &_Inherit);
 				~CThreadLocal();
 
 				NStorage::TCAutoClearPtr<CThreadLocal const> m_pInherit;
