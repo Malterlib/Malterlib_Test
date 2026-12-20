@@ -30,7 +30,7 @@ namespace NMib::NTest
 			{
 				COrdering_Strong operator <=> (CUniqueTest const &_Other) const noexcept;
 
-				ch8 const *m_pFile;
+				DMibStaticStorage ch8 const *m_pFile = nullptr;
 				int32 m_Line;
 			};
 

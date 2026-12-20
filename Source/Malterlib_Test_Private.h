@@ -51,7 +51,7 @@ namespace NMib::NTest::NPrivate
 		, ETestResultReportFlag_FromException = DMibBit(3)
 	};
 
-	void fg_SetTestLastLocation(DMibKeepsArgument ch8 const *_pFile, int32 _Line);
+	void fg_SetTestLastLocation(DMibStaticStorage ch8 const *_pFile, int32 _Line);
 	void fg_GetTestLastLocation(ch8 const * &o_pFile, int32 &o_Line);
 	uint32 fg_RunTests(NStr::CStr const &_Path, CTestResults *_pResults);
 	NStr::CStr fg_PushCategory(NStr::CStr const &_Category);
@@ -121,7 +121,7 @@ namespace NMib::NTest::NPrivate
 		;
 
 	public: // NOLINT(malterlib-member-order): operator bool's requires clause uses the private fp_Evaluate, and fp_Evaluate's uses m_Expression
-		TCTestFunctionHelper(DMibKeepsArgument ch8 const *_pFile, int32 _Line, t_CExpression &&_Expression);
+		TCTestFunctionHelper(DMibStaticStorage ch8 const *_pFile, int32 _Line, t_CExpression &&_Expression);
 		TCTestFunctionHelper(TCTestFunctionHelper &&_Right);
 		template <bool tf_bFailureOnly, typename tf_CExpression>
 		TCTestFunctionHelper(TCTestFunctionHelper<tf_bFailureOnly, tf_CExpression> &&_Right, t_CExpression const &_NewExpression);
@@ -148,7 +148,7 @@ namespace NMib::NTest::NPrivate
 
 		ETest m_FailureAction;
 		ETestFlag m_Flags;
-		ch8 const *m_pFile;
+		DMibStaticStorage ch8 const *m_pFile = nullptr;
 		int32 m_Line;
 		NStr::CStr m_CustomMessage;
 		bool m_bValid;
@@ -157,7 +157,7 @@ namespace NMib::NTest::NPrivate
 
 	struct CTestPathScope : public CCoroutineThreadLocalHandler
 	{
-		CTestPathScope(NStr::CStr const &_Path, DMibKeepsArgument ch8 const *_pFile, uint32 _Line);
+		CTestPathScope(NStr::CStr const &_Path, DMibStaticStorage ch8 const *_pFile, uint32 _Line);
 		~CTestPathScope();
 
 		void f_Suspend() noexcept override;
@@ -166,7 +166,7 @@ namespace NMib::NTest::NPrivate
 	private:
 		NStr::CStr mp_PreviousPath;
 		NStr::CStr mp_Path;
-		ch8 const *mp_pFile;
+		DMibStaticStorage ch8 const *mp_pFile = nullptr;
 		uint32 mp_Line;
 	};
 
@@ -174,7 +174,7 @@ namespace NMib::NTest::NPrivate
 
 	struct CTestCategoryScope
 	{
-		CTestCategoryScope(CTestCategory const &_Category, DMibKeepsArgument ch8 const *_pFile, int32 _Line, ETestCategoryFlag _Flags = ETestCategoryFlag_None);
+		CTestCategoryScope(CTestCategory const &_Category, DMibStaticStorage ch8 const *_pFile, int32 _Line, ETestCategoryFlag _Flags = ETestCategoryFlag_None);
 		~CTestCategoryScope();
 
 		template <typename tf_FFunction>
@@ -192,7 +192,7 @@ namespace NMib::NTest::NPrivate
 		CTestCategory mp_Category;
 		bool mp_bOldEnableValues;
 		bool mp_bOldEnableExceptionFilter;
-		ch8 const *mp_pFile;
+		DMibStaticStorage ch8 const *mp_pFile = nullptr;
 		int32 mp_Line;
 		ETestCategoryFlag mp_Flags;
 	};
