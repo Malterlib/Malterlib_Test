@@ -53,7 +53,7 @@ namespace NMib::NTest
 				mutable NThread::CMutual m_PropertiesLock;
 				NContainer::TCSet<NStr::CStr> m_TestGroups;
 				CTestResults *m_pResults = nullptr;
-				ch8 const *m_pLastTestFile = nullptr;
+				DMibStaticStorage ch8 const *m_pLastTestFile = nullptr;
 				int32 m_LastTestLine = 0;
 
 				NStr::CStr *m_pDynamicValue = nullptr;
@@ -303,7 +303,7 @@ namespace NMib::NTest
 				return {};
 
 			DMibLock(ThreadLocal.m_TestPathLock);
-			ch8 const *pFile = ThreadLocal.m_pLastTestFile;
+			DMibStaticStorage ch8 const *pFile = ThreadLocal.m_pLastTestFile;
 			int32 Line = ThreadLocal.m_LastTestLine;
 			auto Path = ThreadLocal.m_TestPath;
 

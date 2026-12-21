@@ -15,7 +15,7 @@ namespace NMib::NTest
 	namespace
 	{
 		template <CStatAffectFlagUnderlying tf_Flags, typename tf_CFunctor>
-		static void fg_OperateOnStatUnary(CTestStats &_Stat, tf_CFunctor &&_Functor)
+		static void fg_OperateOnStatUnary(CTestStats &_Stat, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor)
 		{
 			if constexpr ((tf_Flags & EStatAffectFlag_Average) != 0)
 				_Functor(_Stat.m_Average);
@@ -30,7 +30,7 @@ namespace NMib::NTest
 		}
 
 		template <CStatAffectFlagUnderlying tf_Flags, typename tf_CFunctor>
-		void fg_OperateOnStatsUnary(CTestMemoryStats &_Stats, tf_CFunctor &&_Functor)
+		void fg_OperateOnStatsUnary(CTestMemoryStats &_Stats, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor)
 		{
 			fg_OperateOnStatUnary<tf_Flags>(_Stats.m_nAllocations, _Functor);
 			fg_OperateOnStatUnary<tf_Flags>(_Stats.m_nFree, _Functor);
@@ -56,7 +56,7 @@ namespace NMib::NTest
 		}
 
 		template <CStatAffectFlagUnderlying tf_LeftFlags, CStatAffectFlagUnderlying tf_RightFlags, typename tf_CFunctor>
-		static void fg_OperateOnStatBinary(CTestStats &_StatLeft, CTestStats &_StatRight, tf_CFunctor &&_Functor)
+		static void fg_OperateOnStatBinary(CTestStats &_StatLeft, CTestStats &_StatRight, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor)
 		{
 			if constexpr (tf_LeftFlags == tf_RightFlags)
 			{
@@ -100,7 +100,7 @@ namespace NMib::NTest
 		}
 
 		template <CStatAffectFlagUnderlying tf_Flags, typename tf_CFunctor>
-		void fg_OperateOnStatsBinary(CTestMemoryStats &_StatsLeft, CTestMemoryStats &_StatsRight, tf_CFunctor &&_Functor)
+		void fg_OperateOnStatsBinary(CTestMemoryStats &_StatsLeft, CTestMemoryStats &_StatsRight, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor)
 		{
 			fg_OperateOnStatBinary<tf_Flags, tf_Flags>(_StatsLeft.m_nAllocations, _StatsRight.m_nAllocations, _Functor);
 			fg_OperateOnStatBinary<tf_Flags, tf_Flags>(_StatsLeft.m_nFree, _StatsRight.m_nFree, _Functor);
@@ -126,7 +126,7 @@ namespace NMib::NTest
 		}
 
 		template <CStatAffectFlagUnderlying tf_LeftFlags, CStatAffectFlagUnderlying tf_RightFlags, typename tf_CFunctor>
-		void fg_OperateOnStatsBinary(CTestMemoryStats &_StatsLeft, CTestMemoryStats &_StatsRight, tf_CFunctor &&_Functor)
+		void fg_OperateOnStatsBinary(CTestMemoryStats &_StatsLeft, CTestMemoryStats &_StatsRight, DMibRunsGivenFunctionInPlace tf_CFunctor &&_Functor)
 		{
 			fg_OperateOnStatBinary<tf_LeftFlags, tf_RightFlags>(_StatsLeft.m_nAllocations, _StatsRight.m_nAllocations, _Functor);
 			fg_OperateOnStatBinary<tf_LeftFlags, tf_RightFlags>(_StatsLeft.m_nFree, _StatsRight.m_nFree, _Functor);

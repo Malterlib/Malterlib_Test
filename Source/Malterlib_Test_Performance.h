@@ -62,7 +62,7 @@ namespace NMib::NTest
 	template <typename t_CTimer, typename t_CIterations>
 	struct TCTestMeasureScope
 	{
-		TCTestMeasureScope(t_CTimer &_Timer, t_CIterations _Iterations);
+		TCTestMeasureScope(t_CTimer &_Timer, DMibKeepsArgument t_CIterations _Iterations);
 		~TCTestMeasureScope();
 
 		t_CTimer &m_Timer;

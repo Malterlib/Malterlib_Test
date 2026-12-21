@@ -6,7 +6,7 @@
 namespace NMib::NTest
 {
 	template <typename t_CTimer, typename t_CIterations>
-	TCTestMeasureScope<t_CTimer, t_CIterations>::TCTestMeasureScope(t_CTimer &_Timer, t_CIterations _Iterations)
+	TCTestMeasureScope<t_CTimer, t_CIterations>::TCTestMeasureScope(t_CTimer &_Timer, DMibKeepsArgument t_CIterations _Iterations)
 		: m_Iterations(_Iterations)
 		, m_Timer(_Timer)
 	{
