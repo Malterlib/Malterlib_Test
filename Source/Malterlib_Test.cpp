@@ -30,7 +30,7 @@ namespace NMib::NTest
 			{
 				COrdering_Strong operator <=> (CUniqueTest const &_Other) const noexcept;
 
-				DMibStaticStorage ch8 const *m_pFile = nullptr;
+				NStr::CStr m_File;
 				int32 m_Line;
 			};
 
@@ -123,7 +123,7 @@ namespace NMib::NTest
 
 		COrdering_Strong CTestManager::CUniqueTest::operator <=> (CUniqueTest const &_Other) const noexcept
 		{
-			if (auto Ret = NStr::fg_StrCmp(m_pFile, _Other.m_pFile); Ret != 0)
+			if (auto Ret = NStr::fg_StrCmp(m_File.f_GetStr(), _Other.m_File.f_GetStr()); Ret != 0)
 				return Ret <=> 0;
 
 			return m_Line <=> _Other.m_Line;
@@ -606,7 +606,7 @@ namespace NMib::NTest
 					if (_Flags & ETestFlag_Aggregated)
 					{
 						CTestManager::CUniqueTest Key;
-						Key.m_pFile = _pFile;
+						Key.m_File = _pFile;
 						Key.m_Line = _Line;
 
 						auto MapResult = AggregatedTests(Key);
