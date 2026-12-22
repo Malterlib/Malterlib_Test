@@ -1079,12 +1079,7 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 					return true;
 				}
 			;
-			pState->m_fAddLaunches = fAddLaunches;
-			auto Cleanup = g_OnScopeExit / [&]
-				{
-					pState->m_fAddLaunches.f_Clear();
-				}
-			;
+			TCScopedValue SetAddLaunches(pState->m_fAddLaunches, fAddLaunches);
 			struct CDeferredOutput
 			{
 				CTestSuite m_Suite;
