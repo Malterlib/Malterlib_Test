@@ -1020,7 +1020,6 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 		// Clear the sorted pointers before rebuilding their backing list.
 		TestSuites.f_Clear();
 		SortedTestSuites.f_Clear();
-		CProcessLaunchHandler LaunchHandler;
 
 		TCSharedPointer<bool> pExited = fg_Construct(false);
 		auto CleanupExited = g_OnScopeExit / [&]
@@ -1036,6 +1035,8 @@ uint32 CRunAllTestsApplication::fp_ExecuteTests(CSettings const &_Settings, CAns
 					(*Entry)();
 			}
 		;
+
+		CProcessLaunchHandler LaunchHandler; // Ends first: its launch threads push to the queue above until they are joined
 
 		umint iNextFlakyID = 0;
 
