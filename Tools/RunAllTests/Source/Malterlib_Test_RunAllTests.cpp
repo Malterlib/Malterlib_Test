@@ -106,7 +106,7 @@ private:
 
 	static TCVector<CStackDebugger> fsp_GetStackDebuggers(umint _ProcessID);
 
-	static CStr fsp_CaptureStacks(umint _ProcessID, TCFunction<bool ()> const &_fCancelled);
+	static CStr fsp_CaptureStacks(umint _ProcessID, DMibRunsGivenFunctionInPlace TCFunction<bool ()> const &_fCancelled);
 
 	uint32 fp_ExecuteTests(CSettings const &_Settings, CAnsiEncoding const &_AnsiEncoding);
 
@@ -619,7 +619,7 @@ auto CRunAllTestsApplication::fsp_GetStackDebuggers(umint _ProcessID) -> TCVecto
 
 // Returns the stacks of all threads of a hung process from the first debugger that runs, or why none did.
 // A debugger that is still running when _fCancelled returns true is terminated.
-CStr CRunAllTestsApplication::fsp_CaptureStacks(umint _ProcessID, TCFunction<bool ()> const &_fCancelled)
+CStr CRunAllTestsApplication::fsp_CaptureStacks(umint _ProcessID, DMibRunsGivenFunctionInPlace TCFunction<bool ()> const &_fCancelled)
 {
 	static constexpr fp64 c_Timeout = 120.0;
 #ifndef DPlatformFamily_Windows
