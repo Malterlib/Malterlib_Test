@@ -555,7 +555,7 @@ namespace NMib::NTest::NExpression
 		NStr::CStr f_GetDesc() const;
 		NStr::CStr f_GetDescRecursive() const;
 		bool f_OnlyEvalOnce() const;
-		t_CType const &f_GetVariable(NStr::CStr *o_pValueDesc, bool _bRecursive) const;
+		DMibReturnsPart() t_CType const &f_GetVariable(NStr::CStr *o_pValueDesc, bool _bRecursive) const;
 
 		DMibTemp_ImplementExpressionInterface(TCExpression);
 
