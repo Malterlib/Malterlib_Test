@@ -226,7 +226,7 @@ namespace NMib::NTest
 	{
 		CTestGroup(NStr::CStr const &_Group);
 
-		NStr::CStr const &f_GetGroup() const;
+		DMibReturnsPart() NStr::CStr const &f_GetGroup() const;
 
 	private:
 		friend CTestCategory operator << (NStr::CStr const &_CategoryName, CTestGroup const &_Group);
@@ -242,8 +242,8 @@ namespace NMib::NTest
 
 		CTestCategory &operator << (CTestGroup const &_Group);
 
-		NStr::CStr const &f_GetCategory() const;
-		NContainer::TCSet<NStr::CStr> const &f_GetGroups() const;
+		DMibReturnsPart() NStr::CStr const &f_GetCategory() const;
+		DMibReturnsPart() NContainer::TCSet<NStr::CStr> const &f_GetGroups() const;
 
 	private:
 		NStr::CStr mp_Category;
