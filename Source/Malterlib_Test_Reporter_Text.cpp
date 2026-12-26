@@ -348,9 +348,40 @@ namespace NMib::NTest
 
 	void CTextTestResults::f_PerformanceResults(CTestPerformanceResults const &_Results)
 	{
+		if (!(mp_ReportFlags & (ETestReportFlag_DetailedPerformance | ETestReportFlag_DetailedMemory)))
+			return;
+
+		CTestPerformanceResults Results = _Results;
+		CTestPerformanceResult const *pBaseLine = nullptr;
+		umint nResults = Results.m_Results.f_GetLen();
+		NContainer::TCSet<NStr::CStr> Counters;
+
+		Results.m_Results.f_Sort
+			(
+				[](CTestPerformanceResult const &_Left, CTestPerformanceResult const &_Right) -> COrdering_Partial
+				{
+					if (auto Result = (_Left.m_MeasureType == ETestMeasureType_Baseline) <=> (_Right.m_MeasureType == ETestMeasureType_Baseline); Result != 0)
+						return Result;
+
+					if (auto Result = (_Left.m_MeasureType == ETestMeasureType_Debug) <=> (_Right.m_MeasureType == ETestMeasureType_Debug); Result != 0)
+						return Result;
+
+					return _Left.m_Time.m_Min <=> _Right.m_Time.m_Min;
+				}
+			)
+		;
+
+		for (auto const &Result : Results.m_Results)
+		{
+			if (!pBaseLine && Result.m_MeasureType == ETestMeasureType_Baseline)
+				pBaseLine = &Result;
+
+			for (auto iCounter = Result.m_PerformanceCounters.f_GetIterator(); iCounter; ++iCounter)
+				Counters[iCounter.f_GetKey()];
+		}
+
 		if (mp_ReportFlags & ETestReportFlag_DetailedPerformance)
 		{
-			CTestPerformanceResults Results = _Results;
 			auto fReportRow0 = [&]
 				(
 					NStr::CStr const &_Name
@@ -405,33 +436,6 @@ namespace NMib::NTest
 				}
 			;
 
-			auto fReportCounterRow = [&]
-				(
-					NStr::CStr const &_Counter
-					, NStr::CStr const &_Name
-					, NStr::CStr const &_CyclesMedian
-					, NStr::CStr const &_CyclesAverage
-					, NStr::CStr const &_CyclesMin
-					, NStr::CStr const &_CyclesMax
-					, NStr::CStr const &_CyclesStdDev
-				)
-				{
-					fp_ReportText
-						(
-							NStr::CStr::CFormat("{sz20,a-}{sz20,a-}{sz16}{sz16}{sz16}{sz16}{sz16}" DMibNewLine)
-							<< _Counter
-							<< _Name
-							<< _CyclesMedian
-							<< _CyclesAverage
-							<< _CyclesMin
-							<< _CyclesMax
-							<< _CyclesStdDev
-							, ETestSeverity_None
-						)
-					;
-				}
-			;
-
 			fReportRow0
 				(
 					"Name(*=ref)"
@@ -447,34 +451,7 @@ namespace NMib::NTest
 					, "StdDev(%)"
 				)
 			;
-			CTestPerformanceResult const *pBaseLine = nullptr;
-			umint nResults = Results.m_Results.f_GetLen();
-			NContainer::TCSet<NStr::CStr> Counters;
 
-			Results.m_Results.f_Sort
-				(
-					[](CTestPerformanceResult const &_Left, CTestPerformanceResult const &_Right) -> COrdering_Partial
-					{
-						if (auto Result = (_Left.m_MeasureType == ETestMeasureType_Baseline) <=> (_Right.m_MeasureType == ETestMeasureType_Baseline); Result != 0)
-							return Result;
-
-						if (auto Result = (_Left.m_MeasureType == ETestMeasureType_Debug) <=> (_Right.m_MeasureType == ETestMeasureType_Debug); Result != 0)
-							return Result;
-
-						return _Left.m_Time.m_Min <=> _Right.m_Time.m_Min;
-					}
-				)
-			;
-
-			for (umint iResult = 0; iResult < nResults; ++iResult)
-			{
-				CTestPerformanceResult const &Result = Results.m_Results[iResult];
-				if (Result.m_MeasureType == ETestMeasureType_Baseline)
-				{
-					pBaseLine = &Result;
-					break;
-				}
-			}
 			for (umint iResult = 0; iResult < nResults; ++iResult)
 			{
 				CTestPerformanceResult const &Result = Results.m_Results[iResult];
@@ -487,9 +464,6 @@ namespace NMib::NTest
 					Name = "-" + Name;
 				else
 					Name = " " + Name;
-
-				for (auto iCounter = Result.m_PerformanceCounters.f_GetIterator(); iCounter; ++iCounter)
-					Counters[iCounter.f_GetKey()];
 
 				NStr::CStr BaseLine;
 				auto IterationsPerSec = (fp64(1.0) / Result.m_Time.m_Min);
@@ -628,6 +602,36 @@ namespace NMib::NTest
 					;
 				}
 			}
+		}
+
+		if (!Counters.f_IsEmpty())
+		{
+			auto fReportCounterRow = [&]
+				(
+					NStr::CStr const &_Counter
+					, NStr::CStr const &_Name
+					, NStr::CStr const &_CyclesMedian
+					, NStr::CStr const &_CyclesAverage
+					, NStr::CStr const &_CyclesMin
+					, NStr::CStr const &_CyclesMax
+					, NStr::CStr const &_CyclesStdDev
+				)
+				{
+					fp_ReportText
+						(
+							NStr::CStr::CFormat("{sz20,a-}{sz20,a-}{sz16}{sz16}{sz16}{sz16}{sz16}" DMibNewLine)
+							<< _Counter
+							<< _Name
+							<< _CyclesMedian
+							<< _CyclesAverage
+							<< _CyclesMin
+							<< _CyclesMax
+							<< _CyclesStdDev
+							, ETestSeverity_None
+						)
+					;
+				}
+			;
 
 			for (auto iCounter = Counters.f_GetIterator(); iCounter; ++iCounter)
 			{
